@@ -121,6 +121,32 @@ li.done .t{text-decoration:none!important}
 .de-chk{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #a9cdee;display:grid;place-items:center;font-size:14px;color:#fff}.de-row.on .de-chk{background:var(--ok);border-color:var(--ok)}
 
 .de-toggle{width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.de-toggle b{flex:1;min-width:0}.de-arrow{font-size:22px;line-height:1;color:var(--acc);transition:transform .2s}.de-toggle[aria-expanded="true"] .de-arrow{transform:rotate(180deg)}
+
+/* ===== 2026 progression + visual polish ===== */
+.chart-tabs{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chart-tabs button{padding:7px 12px;min-height:34px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.chart-tabs button:hover{transform:translateY(-1px);border-color:var(--acc)}
+.chart-tabs button.on{box-shadow:0 5px 14px color-mix(in srgb,var(--acc) 28%,transparent)}
+.chart-card{overflow:hidden}
+#lineChart{min-height:170px;touch-action:pan-y}
+#lineChart .ln{filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--acc) 25%,transparent))}
+.stats div.streak-active{position:relative;isolation:isolate;overflow:visible;border:1px solid rgba(255,215,91,.85);background:linear-gradient(135deg,rgba(255,224,130,.28),rgba(255,177,36,.16));box-shadow:0 0 10px rgba(255,198,54,.42),0 0 24px rgba(255,190,40,.24),inset 0 0 16px rgba(255,235,160,.12);animation:streakGlow 2.4s ease-in-out infinite}
+.stats div.streak-active:before{content:"";position:absolute;inset:-3px;border-radius:18px;border:1px solid rgba(255,220,115,.58);box-shadow:0 0 13px rgba(255,205,75,.45);pointer-events:none;animation:streakRing 2.4s ease-in-out infinite}
+.stats div.streak-active b{color:#ffe08a;text-shadow:0 0 7px rgba(255,214,104,.9),0 0 17px rgba(255,180,42,.72);animation:streakNumber 1.8s ease-in-out infinite}
+.stats div.streak-active span{color:#fff4cc;opacity:1}
+.stats div.streak-strong{background:linear-gradient(135deg,rgba(255,216,105,.38),rgba(255,145,25,.2));box-shadow:0 0 14px rgba(255,197,55,.58),0 0 32px rgba(255,176,35,.34),inset 0 0 20px rgba(255,239,174,.18)}
+.stats div.streak-strong b{text-shadow:0 0 9px #ffd76a,0 0 22px rgba(255,171,33,.95)}
+@keyframes streakGlow{0%,100%{filter:brightness(1);box-shadow:0 0 9px rgba(255,198,54,.34),0 0 19px rgba(255,190,40,.18)}50%{filter:brightness(1.16);box-shadow:0 0 16px rgba(255,213,89,.72),0 0 34px rgba(255,176,35,.4)}}
+@keyframes streakRing{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.025)}}
+@keyframes streakNumber{0%,100%{text-shadow:0 0 6px rgba(255,214,104,.72),0 0 13px rgba(255,180,42,.5)}50%{text-shadow:0 0 11px #ffe59a,0 0 25px rgba(255,177,35,1)}}
+.hero{box-shadow:0 24px 60px rgba(32,43,97,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+.stats div{backdrop-filter:blur(12px)}
+li{border-color:color-mix(in srgb,var(--line) 82%,var(--acc) 18%)}
+li.done{border-color:color-mix(in srgb,var(--ok) 42%,var(--line))}
+button,input,.bd,.cal-day{ -webkit-tap-highlight-color:transparent }
+@media(max-width:760px){.chart-tabs{gap:6px}.chart-tabs button{font-size:11px;padding:6px 10px}.chart-card{padding:11px 9px 9px}.stats div.streak-active:before{inset:-2px}}
+@media(prefers-reduced-motion:reduce){.stats div.streak-active,.stats div.streak-active:before,.stats div.streak-active b{animation:none!important}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 </head>
@@ -152,7 +178,7 @@ li.done .t{text-decoration:none!important}
     </div>
     <div>
       <h2>📈 Progress <span>quests done per day</span></h2>
-      <div class="chart-card"><div class="chart-tabs"><button type="button" data-n="7" class="on">7 days</button><button type="button" data-n="30">30 days</button></div><svg id="lineChart" viewBox="0 0 420 210" role="img" aria-label="Line graph of quests completed per day"></svg><div class="chart-legend"><span><i></i>Perfect day (streak)</span><span><i class="g"></i>Daily goal</span></div></div>
+      <div class="chart-card"><div class="chart-tabs"><button type="button" data-n="7" class="on">7 days</button><button type="button" data-n="30">30 days</button><button type="button" data-n="180">6 months</button><button type="button" data-n="365">1 year</button></div><svg id="lineChart" viewBox="0 0 420 210" role="img" aria-label="Line graph of quests completed per day"></svg><div class="chart-legend"><span><i></i>Perfect day (streak)</span><span><i class="g"></i>Daily goal</span></div></div>
 
     </div>
   </div>
@@ -228,9 +254,11 @@ function initCloud(){
   });
 }
 const MAXL=999;
-// Gap to the next level starts at 100 and grows by 50 each level: 100, 150, 200, 250...
-// need(l) = total XP required to reach level l
-const need=l=>100*(l-1)+25*(l-1)*(l-2);
+// Balanced 999-level curve: with five daily quests and a 400-day uninterrupted
+// perfect-day streak, the existing escalating per-quest rewards reach level 999.
+// XP thresholds still rise gradually; old saved XP is preserved.
+const LEVEL_CURVE=1.84;
+const need=l=>100*(l-1)+LEVEL_CURVE*(l-1)*(l-2);
 const levelOf=xp=>{let l=1;while(l<MAXL&&xp>=need(l+1))l++;return l};
 const isPerfect=k=>Object.prototype.hasOwnProperty.call(S.bonus,k);
 // A streak day = every quest finished that day. Partial days do not count.
@@ -320,18 +348,48 @@ function recomputeRuns(){
 let selDay=null;
 // Which quests were done on a past date. Days saved before this feature are reconstructed from their counts.
 function dayMap(key){return S.hist[key]||legacyMap(key)}
+// ---- XP model: every day's XP is derived from the per-day history, so edits to the past stay consistent ----
+const memberOn=(id,k)=>!!(S.hist[k]&&S.hist[k][id]!==undefined);
+const createdBy=(t,k)=>new Date(+t.id)<=new Date(k+"T23:59:59");
+function xpModel(){
+  const out={total:0,pays:{},bonus:{},perfect:{}};
+  Object.keys(S.hist).sort().forEach(k=>{
+    const ids=Object.keys(S.hist[k]);if(!ids.length)return;
+    let sum=0;out.pays[k]={};
+    ids.forEach(id=>{
+      let run=0,d=addDays(k,-1);while(run<800&&memberOn(id,d)){run++;d=addDays(d,-1)}
+      const p=reward(run);out.pays[k][id]=p;sum+=p;
+    });
+    out.total+=sum;
+    const set=S.tasks.filter(t=>createdBy(t,k));
+    const perf=set.length>0&&set.every(t=>S.hist[k][t.id]!==undefined);
+    out.perfect[k]=perf;
+    if(perf){const b=Math.round(.25*sum);out.bonus[k]=b;out.total+=b}
+  });
+  return out;
+}
 function toggleDay(key,id){
   const td=today();if(key>td)return;
   if(key===td){toggle(id);return}
-  const m=dayMap(key),before=levelOf(S.xp),msgs=[];S.hist[key]=m;
-  if(m[id]!==undefined){S.xp=Math.max(0,S.xp-m[id]);delete m[id]}else{m[id]=BASE;S.xp+=BASE}
+  migrateHist();
+  const before=xpModel(),lvBefore=levelOf(S.xp),msgs=[];
+  const m=S.hist[key]||(S.hist[key]=dayMap(key));
+  if(m[id]!==undefined)delete m[id];else m[id]=BASE;
+  const after=xpModel();
+  // XP changes by exactly the difference the history model gives: this day, every later day in the chain, and bonuses.
+  S.xp=Math.max(0,S.xp+after.total-before.total);
+  Object.keys(after.pays).forEach(k=>Object.keys(after.pays[k]).forEach(i=>{S.hist[k][i]=after.pays[k][i]}));
   S.days[key]=Object.keys(m).length;
-  const all=S.tasks.length>0&&S.tasks.every(x=>m[x.id]!==undefined);
-  if(all&&!isPerfect(key)){const b=Math.round(.25*S.tasks.reduce((a,x)=>a+m[x.id],0));S.bonus[key]=b;S.xp+=b;msgs.push("Perfect day restored! +"+b+" bonus XP")}
-  if(!all&&isPerfect(key)){S.xp=Math.max(0,S.xp-S.bonus[key]);delete S.bonus[key]}
-  BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=td;msgs.push("Badge unlocked: "+b[1])}});
+  new Set([...Object.keys(before.perfect),...Object.keys(after.perfect)]).forEach(k=>{
+    const was=!!before.perfect[k],is=!!after.perfect[k];
+    if(was&&is&&isPerfect(k))S.bonus[k]=Math.max(0,(S.bonus[k]||0)+after.bonus[k]-before.bonus[k]);
+    else if(!was&&is){S.bonus[k]=after.bonus[k];if(k===key)msgs.push("Perfect day restored! +"+after.bonus[k]+" bonus XP")}
+    else if(was&&!is)delete S.bonus[k];
+  });
+  S.tasks.forEach(t=>{if(t.done===td&&after.pays[td]&&after.pays[td][t.id]!==undefined)t.paid=after.pays[td][t.id]});
   recomputeRuns();
-  const after=levelOf(S.xp);if(after>before)msgs.unshift("Level up! You reached level "+after);
+  BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=td;msgs.push("Badge unlocked: "+b[1])}});
+  const after2=levelOf(S.xp);if(after2>lvBefore)msgs.unshift("Level up! You reached level "+after2);
   save();render();if(msgs.length)toast(msgs.join("  ·  "));
 }
 let dayOpen=false;
@@ -372,23 +430,41 @@ function renderChart(){
   const el=document.getElementById("lineChart"),n=chartDays,ds=[];
   for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(d)}
   const vals=ds.map(d=>S.days[dstr(d)]||0),perf=ds.map(d=>isPerfect(dstr(d))),goal=S.tasks.length;
-  const top=Math.max(1,goal,...vals),W=420,H=210,L=30,R=14,T=16,B=30,iw=W-L-R,ih=H-T-B;
+  const top=Math.max(1,goal,...vals),W=420,H=210,L=34,R=12,T=16,B=31,iw=W-L-R,ih=H-T-B;
   const X=i=>L+(n===1?iw/2:i*iw/(n-1)),Y=v=>T+ih-v/top*ih;
-  let g='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>';
+  let g='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>';
   const steps=Math.min(top,4);
-  for(let k=0;k<=steps;k++){const v=top*k/steps,y=Y(v);g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-6)+'" y="'+(y+3)+'" text-anchor="end">'+Math.round(v)+'</text>'}
+  for(let k=0;k<=steps;k++){const v=top*k/steps,y=Y(v);g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-7)+'" y="'+(y+3)+'" text-anchor="end">'+Math.round(v)+'</text>'}
   if(goal>0)g+='<line class="goal" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(goal)+'" y2="'+Y(goal)+'"/>';
   let p='M'+X(0)+' '+Y(vals[0]);
-  for(let i=1;i<n;i++){const x0=X(i-1),x1=X(i),mx=(x0+x1)/2;p+=' C'+mx+' '+Y(vals[i-1])+' '+mx+' '+Y(vals[i])+' '+x1+' '+Y(vals[i])}
+  for(let i=1;i<n;i++){
+    const x0=X(i-1),x1=X(i),mx=(x0+x1)/2;
+    p+=' C'+mx+' '+Y(vals[i-1])+' '+mx+' '+Y(vals[i])+' '+x1+' '+Y(vals[i]);
+  }
   g+='<path d="'+p+' L'+X(n-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+' Z" fill="url(#ag)"/><path class="ln" d="'+p+'"/>';
+  let lastMonth=-1;
   ds.forEach((d,i)=>{
-    const lab=n<=7?"SMTWTFS"[d.getDay()]:((i%5===0||i===n-1)?d.getDate():"");
-    g+='<circle class="dot'+(perf[i]?' perf':'')+(i===n-1?' now':'')+'" cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="'+(n>14?3.2:5)+'"><title>'+dstr(d)+': '+vals[i]+' done'+(perf[i]?' (perfect day)':'')+'</title></circle>';
-    if(lab!=="")g+='<text class="ax" x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle"'+(i===n-1?' style="font-weight:800;fill:var(--ink)"':'')+'>'+lab+'</text>';
+    let lab='';
+    if(n<=7) lab='SMTWTFS'[d.getDay()];
+    else if(n===30) lab=(i%5===0||i===n-1)?d.getDate():'';
+    else if(d.getDate()===1 || i===0 || i===n-1){
+      const month=d.toLocaleDateString(undefined,{month:'short'});
+      if(d.getMonth()!==lastMonth || i===0 || i===n-1) lab=month;
+      lastMonth=d.getMonth();
+    }
+    const radius=n>180?1.5:n>30?2.1:5;
+    if(n<=30 || perf[i] || i===n-1 || (n<=180 && i%6===0)){
+      g+='<circle class="dot'+(perf[i]?' perf':'')+(i===n-1?' now':'')+'" cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="'+radius+'"><title>'+dstr(d)+': '+vals[i]+' quests done'+(perf[i]?' (perfect day)':'')+'</title></circle>';
+    }
+    if(lab!=='')g+='<text class="ax" x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle"'+(i===n-1?' style="font-weight:800;fill:var(--ink)"':'')+'>'+lab+'</text>';
   });
   el.innerHTML=g;
 }
-document.querySelectorAll(".chart-tabs button").forEach(b=>b.onclick=()=>{chartDays=+b.dataset.n;document.querySelectorAll(".chart-tabs button").forEach(x=>x.classList.toggle("on",x===b));renderChart()});
+document.querySelectorAll(".chart-tabs button").forEach(b=>b.onclick=()=>{
+  chartDays=+b.dataset.n;
+  document.querySelectorAll(".chart-tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  renderChart();
+});
 function render(){
   migrateHist();
   const td=today(),l=levelOf(S.xp),lo=need(l),hi=need(l+1);
@@ -398,7 +474,12 @@ function render(){
   if(l>=MAXL){lvbox.style.setProperty("--p",100);xpl.textContent="MAX LEVEL reached ("+S.xp.toLocaleString()+" XP total)"}
   else{lvbox.style.setProperty("--p",(S.xp-lo)/(hi-lo)*100);
   xpl.textContent=(S.xp-lo).toLocaleString()+" / "+(hi-lo).toLocaleString()+" XP to level "+(l+1)+" ("+S.xp.toLocaleString()+" total)"}
-  streak_.textContent=streak();
+  const currentStreak=streak();
+  streak_.textContent=currentStreak;
+  const streakCard=streak_.parentElement;
+  streakCard.classList.toggle("streak-active",currentStreak>0);
+  streakCard.classList.toggle("streak-strong",currentStreak>=7);
+  streakCard.title=currentStreak>0?currentStreak+" consecutive perfect days":"Complete all quests to start your streak";
   today_.textContent=S.tasks.filter(x=>x.done===td).length+"/"+S.tasks.length;
   renderCalendar();renderDayEditor();
   bonusnote.textContent=S.bonus[td]?"Perfect day +"+S.bonus[td]+" XP":"Finish all for +"+perfectBonus()+" XP";
