@@ -51,15 +51,14 @@ input{transition:.2s}button.add{transition:.2s}button.add:hover{transform:transl
 .cal-day{transition:.15s}.cal-day:not(.future):hover{transform:translateY(-2px);border-color:var(--acc)}
 @media(prefers-color-scheme:dark){.cal-day.partial{background:#1d3358;border-color:#3b6aa8;color:#a9ccff}.cal-day.perfect{background:linear-gradient(145deg,#4a1f2a,#6b2432);border-color:#e45b65;color:#ffc4ca}.bd.got{background:var(--card)!important}.bd.got b{color:var(--gold)!important}}
 /* streak hint */
-.stats .st-hint{font-size:10px;opacity:.7;display:block}
+
 /* line chart */
 .chart-card{background:var(--card);border:1px solid var(--line);padding:14px 14px 10px;box-shadow:var(--shadow)}
 .chart-tabs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:4px}.chart-tabs button{border:1px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;cursor:pointer}.chart-tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #lineChart{width:100%;height:auto;display:block;overflow:visible}#lineChart .gl{stroke:var(--line);stroke-width:1}#lineChart .goal{stroke:var(--ok);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}#lineChart .ax{fill:var(--mute);font-size:10px}#lineChart .ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#lineChart .dot{fill:var(--card);stroke:var(--acc);stroke-width:2.5}#lineChart .dot.perf{fill:var(--gold);stroke:#c98f0b}#lineChart .dot.now{stroke-width:3.5}
 .chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin:4px 4px 2px}.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--gold)}.chart-legend i.g{background:none;border-top:2px dashed var(--ok);border-radius:0;height:0;width:14px;vertical-align:middle}
 /* notes */
-#notes{position:fixed;inset:0;background:rgba(9,15,38,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:31;backdrop-filter:blur(10px)}#notes.open{display:flex}
-.notes-panel{width:min(1000px,100%);height:min(88vh,780px);background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.36);display:flex;flex-direction:column;animation:rise .25s}@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.notes-panel{width:100%;min-height:min(72vh,780px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
 .notes-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.notes-head h2{margin:0;font-size:24px}.notes-head p{margin:2px 0 0;color:var(--mute);font-size:13px}
 .notes-layout{display:grid;grid-template-columns:280px 1fr;gap:14px;min-height:0;flex:1;margin-top:16px}
 .note-side{display:flex;flex-direction:column;min-height:0}.note-add{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px;margin-bottom:10px;background:linear-gradient(135deg,var(--acc),#354cba);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(53,76,186,.28)}.note-add span{font-size:22px;line-height:1}.note-add:hover{transform:translateY(-1px)}
@@ -69,7 +68,7 @@ input{transition:.2s}button.add{transition:.2s}button.add:hover{transform:transl
 .note-row{display:flex;gap:8px}.note-title{flex:1;min-width:0;font-weight:800;font-size:16px}.note-btn{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.note-btn.pri{background:var(--hero);border-color:var(--hero);color:#fff}.note-btn.del{color:var(--danger)}
 .note-meta{font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
 .note-body{flex:1;width:100%;min-height:200px;resize:none;border:1.5px solid var(--line);border-radius:15px;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.7 inherit;outline:none}.note-body:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)}
-@media(max-width:760px){.notes-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}.note-list{max-height:120px}.notes-panel{padding:16px;border-radius:22px}}
+@media(max-width:760px){.notes-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}.note-list{max-height:220px}.notes-panel{padding:16px;border-radius:22px;min-height:70vh}}
 
 /* ===== v3 light-blue friendly theme ===== */
 :root{--bg:#eef7ff;--card:#fff;--ink:#1f3d5e;--mute:#6b89a8;--line:#d7eafa;--hero:#3d9bf0;--acc:#3a96f0;--ok:#12a37a;--okbg:#e5f8f0;--danger:#e0566a;--shadow:0 10px 28px rgba(61,155,240,.12)}
@@ -93,8 +92,8 @@ button.add,.note-add{background:linear-gradient(135deg,#4aa8f5,#3a86e6);box-shad
 #lineChart .ln{stroke-width:3.4}
 input:focus,.note-body:focus{border-color:#4aa8f5}
 .calendar-card,.chart-card,.setting-card,li,.bd{border-color:var(--line)}
-#settings,#notes{background:rgba(40,95,150,.38)}
-.notes-panel,.settings-panel{background:var(--bg)}
+#settings{background:rgba(40,95,150,.38)}
+.settings-panel{background:var(--bg)}
 .cal-day.today{outline-color:#3d9bf0}
 .cal-day.partial{background:#dff0ff;border-color:#8cc4f5;color:#1f6fbd}
 .empty{border-color:#bfe0fb}
@@ -122,70 +121,122 @@ li.done .t{text-decoration:none!important}
 
 .de-toggle{width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.de-toggle b{flex:1;min-width:0}.de-arrow{font-size:22px;line-height:1;color:var(--acc);transition:transform .2s}.de-toggle[aria-expanded="true"] .de-arrow{transform:rotate(180deg)}
 
-/* ===== 2026 progression + visual polish ===== */
-.chart-tabs{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:0 0 10px}
-.chart-tabs button{padding:7px 12px;min-height:34px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-.chart-tabs button:hover{transform:translateY(-1px);border-color:var(--acc)}
-.chart-tabs button.on{box-shadow:0 5px 14px color-mix(in srgb,var(--acc) 28%,transparent)}
-.chart-card{overflow:hidden}
-#lineChart{min-height:170px;touch-action:pan-y}
-#lineChart .ln{filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--acc) 25%,transparent))}
-.stats div.streak-active{position:relative;isolation:isolate;overflow:visible;border:1px solid rgba(255,215,91,.85);background:linear-gradient(135deg,rgba(255,224,130,.28),rgba(255,177,36,.16));box-shadow:0 0 10px rgba(255,198,54,.42),0 0 24px rgba(255,190,40,.24),inset 0 0 16px rgba(255,235,160,.12);animation:streakGlow 2.4s ease-in-out infinite}
-.stats div.streak-active:before{content:"";position:absolute;inset:-3px;border-radius:18px;border:1px solid rgba(255,220,115,.58);box-shadow:0 0 13px rgba(255,205,75,.45);pointer-events:none;animation:streakRing 2.4s ease-in-out infinite}
-.stats div.streak-active b{color:#ffe08a;text-shadow:0 0 7px rgba(255,214,104,.9),0 0 17px rgba(255,180,42,.72);animation:streakNumber 1.8s ease-in-out infinite}
-.stats div.streak-active span{color:#fff4cc;opacity:1}
-.stats div.streak-strong{background:linear-gradient(135deg,rgba(255,216,105,.38),rgba(255,145,25,.2));box-shadow:0 0 14px rgba(255,197,55,.58),0 0 32px rgba(255,176,35,.34),inset 0 0 20px rgba(255,239,174,.18)}
-.stats div.streak-strong b{text-shadow:0 0 9px #ffd76a,0 0 22px rgba(255,171,33,.95)}
-@keyframes streakGlow{0%,100%{filter:brightness(1);box-shadow:0 0 9px rgba(255,198,54,.34),0 0 19px rgba(255,190,40,.18)}50%{filter:brightness(1.16);box-shadow:0 0 16px rgba(255,213,89,.72),0 0 34px rgba(255,176,35,.4)}}
-@keyframes streakRing{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.025)}}
-@keyframes streakNumber{0%,100%{text-shadow:0 0 6px rgba(255,214,104,.72),0 0 13px rgba(255,180,42,.5)}50%{text-shadow:0 0 11px #ffe59a,0 0 25px rgba(255,177,35,1)}}
-.hero{box-shadow:0 24px 60px rgba(32,43,97,.25),inset 0 1px 0 rgba(255,255,255,.2)}
-.stats div{backdrop-filter:blur(12px)}
-li{border-color:color-mix(in srgb,var(--line) 82%,var(--acc) 18%)}
-li.done{border-color:color-mix(in srgb,var(--ok) 42%,var(--line))}
-button,input,.bd,.cal-day{ -webkit-tap-highlight-color:transparent }
-@media(max-width:760px){.chart-tabs{gap:6px}.chart-tabs button{font-size:11px;padding:6px 10px}.chart-card{padding:11px 9px 9px}.stats div.streak-active:before{inset:-2px}}
-@media(prefers-reduced-motion:reduce){.stats div.streak-active,.stats div.streak-active:before,.stats div.streak-active b{animation:none!important}}
+/* ===== v5: tabs, animation, streak glow ===== */
+main{padding-bottom:118px}
+.view{display:none}.view.on{display:block;animation:viewIn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.home-quests{margin-top:6px}
+#tabbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(440px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:28px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 40px rgba(40,90,160,.28);z-index:20}
+#tabbar:before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:22px;background:linear-gradient(135deg,#4aa8f5,#3a6fd0);transform:translateX(calc(var(--i,0)*100%));transition:transform .4s cubic-bezier(.3,1.35,.5,1);box-shadow:0 8px 18px rgba(58,111,208,.45)}
+#tabbar button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:color .25s;-webkit-tap-highlight-color:transparent}
+#tabbar button.on{color:#fff}#tabbar svg{width:23px;height:23px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}#tabbar button.on svg{transform:translateY(-2px) scale(1.15)}#tabbar button:active svg{transform:scale(.85)}
+.stats{grid-template-columns:repeat(2,1fr)}
+#streakBox.hot{background:rgba(255,70,85,.2);border-color:rgba(255,110,120,.55);animation:glowRed 2.4s ease-in-out infinite}
+#streakBox.hot b{color:#ffe3e3;text-shadow:0 0 7px #ff4d5a,0 0 16px rgba(255,45,61,.9)}
+@keyframes glowRed{0%,100%{box-shadow:0 0 8px rgba(255,60,75,.4)}50%{box-shadow:0 0 20px rgba(255,60,75,.75),0 0 34px rgba(255,60,75,.3)}}
+li.enter{animation:liIn .5s cubic-bezier(.2,.8,.2,1) both}@keyframes liIn{from{opacity:0;transform:translateX(-22px) scale(.97)}}
+.lvl{animation:breathe 4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.035)}}
+.hero{background-size:200% 200%;animation:heroShift 14s ease-in-out infinite}@keyframes heroShift{50%{background-position:100% 50%}}
+li,.de-row,.cal-day,.note-item{will-change:transform}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#lineChart .ln{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.3s ease-out .1s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+#lineChart .dot{animation:dotIn .4s ease-out 1s both}@keyframes dotIn{from{opacity:0;transform:scale(0)}}#lineChart .dot{transform-box:fill-box;transform-origin:center}
+.vt{margin-top:4px}
+.seg{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;margin:2px 0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}.seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.25s}.seg button.on{background:linear-gradient(135deg,#4aa8f5,#3a6fd0);color:#fff;box-shadow:0 6px 14px rgba(58,111,208,.35)}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.pstats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:var(--shadow);animation:liIn .5s both}.pstats b{display:block;font-size:22px}.pstats span{font-size:11px;color:var(--mute);font-weight:700}.pstats .up b{color:var(--ok)}.pstats .down b{color:var(--danger)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Compact, user-configurable focus timer */
+.focus-card{margin-top:14px;padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px rgba(28,42,91,.045)}
+.focus-compact-main{display:flex;align-items:center;gap:11px;min-width:0}.focus-symbol{width:37px;height:37px;flex:none;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,var(--bg));font-size:19px}
+.focus-compact-copy{min-width:0;flex:1}.focus-compact-copy h3{font-size:14px;margin:0;font-weight:850}.focus-compact-copy p{font-size:11px;color:var(--mute);margin:2px 0 0}
+.focus-compact-clock{font-size:23px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--ink);white-space:nowrap}
+.focus-track{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.focus-track>div{height:100%;width:0;background:var(--acc);border-radius:inherit;transition:width .35s linear}
+.focus-compact-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}.focus-compact-actions button,.focus-input-row button{min-height:32px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px;font-weight:800;cursor:pointer}.focus-compact-actions button:disabled{opacity:.42;cursor:not-allowed}.focus-compact-actions .focus-start,.focus-input-row .focus-start{background:var(--acc);border-color:var(--acc);color:#fff}.focus-config{color:var(--acc)!important;border-color:color-mix(in srgb,var(--acc) 35%,var(--line))!important}.focus-status{margin-left:auto;padding:4px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font-size:10px;font-weight:800;white-space:nowrap}
+.focus-settings{margin-top:11px;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.focus-settings[hidden]{display:none}.focus-settings label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.focus-input-row{display:flex;gap:7px}.focus-input-row input{max-width:120px;padding:7px 9px;border-radius:9px;font-size:12px}.focus-settings small{display:block;color:var(--mute);font-size:10px;margin-top:5px}.focus-tip{color:var(--mute);font-size:10px;margin:8px 1px 0}
+.achievement-pop{position:fixed;right:22px;top:22px;z-index:70;width:min(390px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,#e4b83e 55%,var(--line));box-shadow:0 18px 55px rgba(20,30,70,.25);opacity:0;transform:translateY(-18px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+.achievement-pop.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}.achievement-mark{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ffe8a0,#e8b83e);color:#604400;font-size:24px;box-shadow:inset 0 1px rgba(255,255,255,.7)}.achievement-copy{min-width:0;flex:1}.achievement-copy span{display:block;color:#b1841d;font-size:9px;font-weight:900;letter-spacing:.13em}.achievement-copy b{display:block;color:var(--ink);font-size:15px;margin:2px 0}.achievement-copy small{display:block;color:var(--mute);font-size:11px}.achievement-pop>button{align-self:flex-start;border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer;line-height:1;padding:0 2px}
+@media(max-width:760px){.focus-card{padding:16px;margin-top:16px;border-radius:19px}.focus-clock{margin:14px 0 10px}.focus-presets{gap:6px}.focus-presets button{padding:7px 11px}.achievement-pop{top:12px;right:14px}}
+@media(prefers-reduced-motion:reduce){.focus-track>div,.achievement-pop{transition:none}}
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
+<div class="view on" id="v-home">
   <section class="hero">
     <button class="settings-open" id="settingsOpen" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></button>
-    <button class="notes-open" id="notesOpen" type="button" aria-label="Open notes" title="Notes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
     <div class="lvl" id="lvbox"><div><small>LEVEL</small><b id="lv">1</b></div></div>
     <div class="hinfo">
       <h1 id="rank">Beginner</h1>
       <p class="xpl" id="xpl"></p>
       <div class="stats">
-        <div><b id="streak">0</b><span>day streak</span><span class="st-hint">all quests = 1 day</span></div>
-        <div><b id="today">0/0</b><span>done today</span></div>
+        <div id="streakBox"><b id="streak">0</b><span>day streak</span></div>
         <div><b id="totalxp">0</b><span>total XP</span></div>
       </div>
     </div>
   </section>
 
-  <div class="grid">
-    <div>
-      <h2>🌟 Today's quests <span id="bonusnote"></span></h2>
+  <div class="home-quests">
+      <h2>🌟 Today's promise <span id="bonusnote"></span></h2>
       <ul id="list"></ul>
       <form id="f">
         <input id="name" placeholder="Add a daily quest, e.g. Study 1 hour" required maxlength="80" autocomplete="off">
         <button class="add" type="submit">Add</button>
       </form>
+
+      <section class="focus-card focus-compact" aria-label="Focus timer">
+        <div class="focus-compact-main">
+          <div class="focus-symbol" aria-hidden="true">⏱</div>
+          <div class="focus-compact-copy">
+            <h3>Focus timer</h3>
+            <p id="focusSummary">Choose how long you want to focus.</p>
+          </div>
+          <div class="focus-compact-clock" id="focusClock" role="timer" aria-live="off">--:--</div>
+        </div>
+        <div class="focus-track"><div id="focusFill"></div></div>
+        <div class="focus-compact-actions">
+          <button type="button" class="focus-config" id="focusConfigure">Set time</button>
+          <button type="button" class="focus-start" id="focusStart" disabled>Start</button>
+          <button type="button" id="focusReset" disabled>Reset</button>
+          <span class="focus-status" id="focusStatus">Not set</span>
+        </div>
+        <div class="focus-settings" id="focusSettings" hidden>
+          <label for="focusMinutes">Focus duration (minutes)</label>
+          <div class="focus-input-row">
+            <input id="focusMinutes" type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="Enter minutes">
+            <button type="button" class="focus-start" id="focusApply">Set</button>
+            <button type="button" id="focusCancel">Cancel</button>
+          </div>
+          <small>Choose any duration from 1 to 240 minutes.</small>
+        </div>
+        <p class="focus-tip" id="focusTip">Set your own duration, then start when you're ready.</p>
+      </section>
     </div>
+</div>
+<div class="view" id="v-prog">
     <div>
-      <h2>📈 Progress <span>quests done per day</span></h2>
-      <div class="chart-card"><div class="chart-tabs"><button type="button" data-n="7" class="on">7 days</button><button type="button" data-n="30">30 days</button><button type="button" data-n="180">6 months</button><button type="button" data-n="365">1 year</button></div><svg id="lineChart" viewBox="0 0 420 210" role="img" aria-label="Line graph of quests completed per day"></svg><div class="chart-legend"><span><i></i>Perfect day (streak)</span><span><i class="g"></i>Daily goal</span></div></div>
-
+      <h2>📈 Progress <span id="chartSub">quests done per day</span></h2>
+      <div class="seg" id="chartMode"><button type="button" data-mode="daily" class="on">Original</button><button type="button" data-mode="avg">Average growth</button></div>
+      <div class="pstats" id="pstats"></div>
+      <div class="chart-card"><div class="chart-tabs"><button type="button" data-n="7" class="on">7 days</button><button type="button" data-n="30">30 days</button></div><svg id="lineChart" viewBox="0 0 420 210" role="img" aria-label="Line graph of quests completed per day"></svg><div class="chart-legend"><span><i></i>Perfect day (streak)</span><span><i class="g"></i>Daily goal</span></div></div>
     </div>
-  </div>
-
+</div>
+<div class="view" id="v-cal">
   <section class="calendar-card"><div class="calendar-head"><h2>📅 Quest calendar</h2><div class="month-nav"><button type="button" id="calPrev" aria-label="Previous month">‹</button><strong id="calMonth"></strong><button type="button" id="calNext" aria-label="Next month">›</button></div></div><div class="calendar-grid" id="calendar"></div><div class="calendar-legend"><span><i class="legend-dot" style="background:#e45b65"></i> Perfect day · counts for streak</span><span><i class="legend-dot" style="background:#8bb8f0"></i> Some quests done</span><span><i class="legend-dot" style="background:var(--line)"></i> No quests done</span></div><div class="calendar-detail" id="calDetail">Select a date to see your quest progress.</div></section>
+</div>
   <input type="file" id="file" accept=".json" hidden>
+<div class="view" id="v-notes"><section class="notes-panel">
+  <div class="notes-head"><div><h2 id="notesTitle">✎ My Notes</h2><p id="noteCount"></p></div></div>
+  <div class="notes-layout">
+    <div class="note-side"><button class="note-add" id="noteAdd" type="button"><span>+</span> New note</button><div class="note-list" id="noteList"></div></div>
+    <div class="note-editor" id="noteEditor"></div>
+  </div></section></div>
 </main>
+<nav id="tabbar" aria-label="Main"><button type="button" data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>Home</button><button type="button" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Calendar</button><button type="button" data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>Progress</button><button type="button" data-tab="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg>Notes</button></nav>
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <div id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <section class="settings-panel">
     <div class="settings-head"><h2 id="settingsTitle">⚙ Settings</h2><button class="close-settings" id="settingsClose" type="button" aria-label="Close settings">×</button></div>
@@ -200,13 +251,12 @@ button,input,.bd,.cal-day{ -webkit-tap-highlight-color:transparent }
 <div class="err" id="aerr"></div>
 <button type="button" id="fp" class="lnk">Forgot password?</button>
 <div class="row"><button class="add" type="submit" id="li">Log in</button><button class="add alt" type="button" id="su">Create account</button></div></form></div>
-<div id="notes" role="dialog" aria-modal="true" aria-labelledby="notesTitle"><section class="notes-panel">
-  <div class="notes-head"><div><h2 id="notesTitle">✎ My Notes</h2><p id="noteCount"></p></div><button class="close-settings" id="notesClose" type="button" aria-label="Close notes">×</button></div>
-  <div class="notes-layout">
-    <div class="note-side"><button class="note-add" id="noteAdd" type="button"><span>+</span> New note</button><div class="note-list" id="noteList"></div></div>
-    <div class="note-editor" id="noteEditor"></div>
-  </div></section></div>
 <div id="toast" role="status"></div>
+<div id="achievementPop" class="achievement-pop" role="status" aria-live="polite" aria-atomic="true">
+  <div class="achievement-mark">★</div>
+  <div class="achievement-copy"><span>ACHIEVEMENT UNLOCKED</span><b id="achievementTitle"></b><small id="achievementDesc"></small></div>
+  <button type="button" id="achievementClose" aria-label="Dismiss achievement">×</button>
+</div>
 
 <script>
 const KEY="daily-quests-v1";
@@ -254,11 +304,9 @@ function initCloud(){
   });
 }
 const MAXL=999;
-// Balanced 999-level curve: with five daily quests and a 400-day uninterrupted
-// perfect-day streak, the existing escalating per-quest rewards reach level 999.
-// XP thresholds still rise gradually; old saved XP is preserved.
-const LEVEL_CURVE=1.84;
-const need=l=>100*(l-1)+LEVEL_CURVE*(l-1)*(l-2);
+// Gap to the next level starts at 100 and grows by 50 each level: 100, 150, 200, 250...
+// need(l) = total XP required to reach level l
+const need=l=>100*(l-1)+25*(l-1)*(l-2);
 const levelOf=xp=>{let l=1;while(l<MAXL&&xp>=need(l+1))l++;return l};
 const isPerfect=k=>Object.prototype.hasOwnProperty.call(S.bonus,k);
 // A streak day = every quest finished that day. Partial days do not count.
@@ -287,6 +335,29 @@ const BADGES=[
 ];
 let tt;
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3000)}
+let achievementTimer=null,achievementQueue=[];
+function showAchievement(items){
+  achievementQueue.push(...items);
+  if(achievementTimer)return;
+  const pop=document.getElementById("achievementPop");
+  const next=()=>{
+    const b=achievementQueue.shift();
+    if(!b){pop.classList.remove("show");achievementTimer=null;return}
+    document.getElementById("achievementTitle").textContent=b[1];
+    document.getElementById("achievementDesc").textContent=b[2];
+    pop.classList.add("show");
+    achievementTimer=setTimeout(()=>{
+      pop.classList.remove("show");
+      achievementTimer=setTimeout(next,350);
+    },4200);
+  };
+  next();
+}
+document.getElementById("achievementClose").onclick=()=>{
+  clearTimeout(achievementTimer);achievementTimer=null;achievementQueue=[];
+  document.getElementById("achievementPop").classList.remove("show");
+};
+
 // XP is set by the app. Every task starts at BASE XP on day 1 and earns +15% of BASE more
 // for each extra day in a row (no cap), so streaks make leveling faster and faster.
 const BASE=25,GROW=0.15;
@@ -296,7 +367,7 @@ const prevRun=t=>{const y=yest();if(t.last===today())return t.undo&&t.undo.last=
 const projTotal=()=>S.tasks.reduce((a,t)=>a+(t.done===today()?(t.paid||BASE):reward(prevRun(t))),0);
 function perfectBonus(){return Math.round(0.25*projTotal())} // 25% of the day's XP
 function toggle(id){
-  const t=S.tasks.find(x=>x.id===id),td=today(),before=levelOf(S.xp),msgs=[];let gain=0;
+  const t=S.tasks.find(x=>x.id===id),td=today(),before=levelOf(S.xp),msgs=[],unlocked=[];let gain=0;
   if(t.done===td){
     S.xp=Math.max(0,S.xp-(t.paid||BASE));S.days[td]=Math.max(0,(S.days[td]||0)-1);
     t.done=null;t.last=t.undo?t.undo.last:null;t.run=t.undo?t.undo.run:0;
@@ -309,13 +380,13 @@ function toggle(id){
   if(all&&!S.bonus[td]){S.bonus[td]=perfectBonus();S.xp+=S.bonus[td];msgs.push("Perfect day! +"+S.bonus[td]+" bonus XP")}
   if(!all&&S.bonus[td]){S.xp=Math.max(0,S.xp-S.bonus[td]);delete S.bonus[td]}
   S.hist[td]=Object.fromEntries(S.tasks.filter(x=>x.done===td).map(x=>[x.id,x.paid||BASE]));
-  BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=td;msgs.push("Badge unlocked: "+b[1])}});
+  BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=td;unlocked.push(b);msgs.push("Badge unlocked: "+b[1])}});
   const after=levelOf(S.xp);
   if(after>before)msgs.unshift("Level up! You reached level "+after);
   save();render();
   if(gain){const li=list.children[S.tasks.indexOf(t)];if(li){const fl=document.createElement("span");fl.className="float";fl.textContent="+"+gain+" XP";li.append(fl)}}
   if(after>before){const b=document.getElementById("lvbox");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
-  if(msgs.length)toast(msgs.join("  ·  "));
+  if(unlocked.length)showAchievement(unlocked);else if(msgs.length)toast(msgs.join("  ·  "));
 }
 
 const dayDiff=(a,b)=>Math.round((new Date(a+"T00:00:00")-new Date(b+"T00:00:00"))/864e5);
@@ -348,49 +419,19 @@ function recomputeRuns(){
 let selDay=null;
 // Which quests were done on a past date. Days saved before this feature are reconstructed from their counts.
 function dayMap(key){return S.hist[key]||legacyMap(key)}
-// ---- XP model: every day's XP is derived from the per-day history, so edits to the past stay consistent ----
-const memberOn=(id,k)=>!!(S.hist[k]&&S.hist[k][id]!==undefined);
-const createdBy=(t,k)=>new Date(+t.id)<=new Date(k+"T23:59:59");
-function xpModel(){
-  const out={total:0,pays:{},bonus:{},perfect:{}};
-  Object.keys(S.hist).sort().forEach(k=>{
-    const ids=Object.keys(S.hist[k]);if(!ids.length)return;
-    let sum=0;out.pays[k]={};
-    ids.forEach(id=>{
-      let run=0,d=addDays(k,-1);while(run<800&&memberOn(id,d)){run++;d=addDays(d,-1)}
-      const p=reward(run);out.pays[k][id]=p;sum+=p;
-    });
-    out.total+=sum;
-    const set=S.tasks.filter(t=>createdBy(t,k));
-    const perf=set.length>0&&set.every(t=>S.hist[k][t.id]!==undefined);
-    out.perfect[k]=perf;
-    if(perf){const b=Math.round(.25*sum);out.bonus[k]=b;out.total+=b}
-  });
-  return out;
-}
 function toggleDay(key,id){
   const td=today();if(key>td)return;
   if(key===td){toggle(id);return}
-  migrateHist();
-  const before=xpModel(),lvBefore=levelOf(S.xp),msgs=[];
-  const m=S.hist[key]||(S.hist[key]=dayMap(key));
-  if(m[id]!==undefined)delete m[id];else m[id]=BASE;
-  const after=xpModel();
-  // XP changes by exactly the difference the history model gives: this day, every later day in the chain, and bonuses.
-  S.xp=Math.max(0,S.xp+after.total-before.total);
-  Object.keys(after.pays).forEach(k=>Object.keys(after.pays[k]).forEach(i=>{S.hist[k][i]=after.pays[k][i]}));
+  const m=dayMap(key),before=levelOf(S.xp),msgs=[],unlocked=[];S.hist[key]=m;
+  if(m[id]!==undefined){S.xp=Math.max(0,S.xp-m[id]);delete m[id]}else{m[id]=BASE;S.xp+=BASE}
   S.days[key]=Object.keys(m).length;
-  new Set([...Object.keys(before.perfect),...Object.keys(after.perfect)]).forEach(k=>{
-    const was=!!before.perfect[k],is=!!after.perfect[k];
-    if(was&&is&&isPerfect(k))S.bonus[k]=Math.max(0,(S.bonus[k]||0)+after.bonus[k]-before.bonus[k]);
-    else if(!was&&is){S.bonus[k]=after.bonus[k];if(k===key)msgs.push("Perfect day restored! +"+after.bonus[k]+" bonus XP")}
-    else if(was&&!is)delete S.bonus[k];
-  });
-  S.tasks.forEach(t=>{if(t.done===td&&after.pays[td]&&after.pays[td][t.id]!==undefined)t.paid=after.pays[td][t.id]});
+  const all=S.tasks.length>0&&S.tasks.every(x=>m[x.id]!==undefined);
+  if(all&&!isPerfect(key)){const b=Math.round(.25*S.tasks.reduce((a,x)=>a+m[x.id],0));S.bonus[key]=b;S.xp+=b;msgs.push("Perfect day restored! +"+b+" bonus XP")}
+  if(!all&&isPerfect(key)){S.xp=Math.max(0,S.xp-S.bonus[key]);delete S.bonus[key]}
+  BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=td;unlocked.push(b);msgs.push("Badge unlocked: "+b[1])}});
   recomputeRuns();
-  BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=td;msgs.push("Badge unlocked: "+b[1])}});
-  const after2=levelOf(S.xp);if(after2>lvBefore)msgs.unshift("Level up! You reached level "+after2);
-  save();render();if(msgs.length)toast(msgs.join("  ·  "));
+  const after=levelOf(S.xp);if(after>before)msgs.unshift("Level up! You reached level "+after);
+  save();render();if(unlocked.length)showAchievement(unlocked);else if(msgs.length)toast(msgs.join("  ·  "));
 }
 let dayOpen=false;
 function renderDayEditor(){
@@ -427,45 +468,27 @@ document.getElementById("calPrev").onclick=()=>{calendarMonth.setMonth(calendarM
 document.getElementById("calNext").onclick=()=>{const next=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);if(next<=new Date(new Date().getFullYear(),new Date().getMonth(),1)){calendarMonth=next;renderCalendar()}};
 let chartDays=7;
 function renderChart(){
-  const el=document.getElementById("lineChart"),n=chartDays,ds=[];
+  const el=document.getElementById("lineChart"),n=(chartMode==="avg"?30:chartDays),ds=[];
   for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(d)}
-  const vals=ds.map(d=>S.days[dstr(d)]||0),perf=ds.map(d=>isPerfect(dstr(d))),goal=S.tasks.length;
-  const top=Math.max(1,goal,...vals),W=420,H=210,L=34,R=12,T=16,B=31,iw=W-L-R,ih=H-T-B;
+  const raw=k=>S.days[k]||0,vals=ds.map(d=>{if(chartMode!=="avg")return raw(dstr(d));let t=0;for(let j=0;j<7;j++)t+=raw(addDays(dstr(d),-j));return t/7}),perf=ds.map(d=>chartMode!=="avg"&&isPerfect(dstr(d))),goal=S.tasks.length;
+  const top=Math.ceil(Math.max(1,goal,...vals)),W=420,H=210,L=30,R=14,T=16,B=30,iw=W-L-R,ih=H-T-B;
   const X=i=>L+(n===1?iw/2:i*iw/(n-1)),Y=v=>T+ih-v/top*ih;
-  let g='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>';
+  let g='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>';
   const steps=Math.min(top,4);
-  for(let k=0;k<=steps;k++){const v=top*k/steps,y=Y(v);g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-7)+'" y="'+(y+3)+'" text-anchor="end">'+Math.round(v)+'</text>'}
+  for(let k=0;k<=steps;k++){const v=top*k/steps,y=Y(v);g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-6)+'" y="'+(y+3)+'" text-anchor="end">'+(chartMode==='avg'?v.toFixed(1):Math.round(v))+'</text>'}
   if(goal>0)g+='<line class="goal" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(goal)+'" y2="'+Y(goal)+'"/>';
   let p='M'+X(0)+' '+Y(vals[0]);
-  for(let i=1;i<n;i++){
-    const x0=X(i-1),x1=X(i),mx=(x0+x1)/2;
-    p+=' C'+mx+' '+Y(vals[i-1])+' '+mx+' '+Y(vals[i])+' '+x1+' '+Y(vals[i]);
-  }
-  g+='<path d="'+p+' L'+X(n-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+' Z" fill="url(#ag)"/><path class="ln" d="'+p+'"/>';
-  let lastMonth=-1;
+  for(let i=1;i<n;i++){const x0=X(i-1),x1=X(i),mx=(x0+x1)/2;p+=' C'+mx+' '+Y(vals[i-1])+' '+mx+' '+Y(vals[i])+' '+x1+' '+Y(vals[i])}
+  g+='<path d="'+p+' L'+X(n-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+' Z" fill="url(#ag)"/><path class="ln" pathLength="1000" d="'+p+'"/>';
   ds.forEach((d,i)=>{
-    let lab='';
-    if(n<=7) lab='SMTWTFS'[d.getDay()];
-    else if(n===30) lab=(i%5===0||i===n-1)?d.getDate():'';
-    else if(d.getDate()===1 || i===0 || i===n-1){
-      const month=d.toLocaleDateString(undefined,{month:'short'});
-      if(d.getMonth()!==lastMonth || i===0 || i===n-1) lab=month;
-      lastMonth=d.getMonth();
-    }
-    const radius=n>180?1.5:n>30?2.1:5;
-    if(n<=30 || perf[i] || i===n-1 || (n<=180 && i%6===0)){
-      g+='<circle class="dot'+(perf[i]?' perf':'')+(i===n-1?' now':'')+'" cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="'+radius+'"><title>'+dstr(d)+': '+vals[i]+' quests done'+(perf[i]?' (perfect day)':'')+'</title></circle>';
-    }
-    if(lab!=='')g+='<text class="ax" x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle"'+(i===n-1?' style="font-weight:800;fill:var(--ink)"':'')+'>'+lab+'</text>';
+    const lab=n<=7?"SMTWTFS"[d.getDay()]:((i%5===0||i===n-1)?d.getDate():"");
+    g+='<circle class="dot'+(perf[i]?' perf':'')+(i===n-1?' now':'')+'" cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="'+(n>14?3.2:5)+'"><title>'+dstr(d)+': '+(chartMode==='avg'?vals[i].toFixed(1)+' avg/day':vals[i]+' done')+(perf[i]?' (perfect day)':'')+'</title></circle>';
+    if(lab!=="")g+='<text class="ax" x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle"'+(i===n-1?' style="font-weight:800;fill:var(--ink)"':'')+'>'+lab+'</text>';
   });
-  el.innerHTML=g;
+  el.innerHTML=g;renderPStats();
 }
-document.querySelectorAll(".chart-tabs button").forEach(b=>b.onclick=()=>{
-  chartDays=+b.dataset.n;
-  document.querySelectorAll(".chart-tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  renderChart();
-});
-function render(){
+document.querySelectorAll(".chart-tabs button").forEach(b=>b.onclick=()=>{chartDays=+b.dataset.n;document.querySelectorAll(".chart-tabs button").forEach(x=>x.classList.toggle("on",x===b));renderChart()});
+function render0(){
   migrateHist();
   const td=today(),l=levelOf(S.xp),lo=need(l),hi=need(l+1);
   lv.textContent=l;
@@ -474,13 +497,7 @@ function render(){
   if(l>=MAXL){lvbox.style.setProperty("--p",100);xpl.textContent="MAX LEVEL reached ("+S.xp.toLocaleString()+" XP total)"}
   else{lvbox.style.setProperty("--p",(S.xp-lo)/(hi-lo)*100);
   xpl.textContent=(S.xp-lo).toLocaleString()+" / "+(hi-lo).toLocaleString()+" XP to level "+(l+1)+" ("+S.xp.toLocaleString()+" total)"}
-  const currentStreak=streak();
-  streak_.textContent=currentStreak;
-  const streakCard=streak_.parentElement;
-  streakCard.classList.toggle("streak-active",currentStreak>0);
-  streakCard.classList.toggle("streak-strong",currentStreak>=7);
-  streakCard.title=currentStreak>0?currentStreak+" consecutive perfect days":"Complete all quests to start your streak";
-  today_.textContent=S.tasks.filter(x=>x.done===td).length+"/"+S.tasks.length;
+  streak_.textContent=streak();
   renderCalendar();renderDayEditor();
   bonusnote.textContent=S.bonus[td]?"Perfect day +"+S.bonus[td]+" XP":"Finish all for +"+perfectBonus()+" XP";
   totalxp.textContent=S.xp.toLocaleString();
@@ -508,7 +525,48 @@ function render(){
   });
   bcount.textContent=Object.keys(S.badges).length+"/"+BADGES.length;
 }
-const streak_=document.getElementById("streak"),today_=document.getElementById("today");
+const streak_=document.getElementById("streak");
+var chartMode="daily",prevNums,stagger,lastPerf,TABS=["home","cal","prog","notes"];
+function renderPStats(){
+  const el=document.getElementById("pstats");if(!el)return;
+  const td=today(),avg=(a,b)=>{let t=0;for(let i=a;i<b;i++)t+=S.days[addDays(td,-i)]||0;return t/(b-a)};
+  const a7=avg(0,7),p7=avg(7,14),d=a7-p7;let perf=0;for(let i=0;i<30;i++)if(isPerfect(addDays(td,-i)))perf++;
+  const cls=d>0.05?"up":d<-0.05?"down":"";
+  el.innerHTML='<div><b>'+a7.toFixed(1)+'</b><span>avg quests / day (7d)</span></div><div class="'+cls+'" style="animation-delay:.08s"><b>'+(d>0.05?"▲ ":d<-0.05?"▼ ":"● ")+Math.abs(d).toFixed(1)+'</b><span>vs previous week</span></div><div style="animation-delay:.16s"><b>'+perf+'</b><span>perfect days (30d)</span></div>';
+}
+document.querySelectorAll("#chartMode button").forEach(b=>b.onclick=()=>{
+  chartMode=b.dataset.mode;document.querySelectorAll("#chartMode button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelector(".chart-tabs").style.display=chartMode==="avg"?"none":"";
+  document.getElementById("chartSub").textContent=chartMode==="avg"?"7-day moving average · last 30 days":"quests done per day";renderChart();
+});
+function countUp(el){
+  prevNums=prevNums||{};const to=+el.textContent.replace(/[^\d]/g,"")||0,from=prevNums[el.id]||0;prevNums[el.id]=to;if(from===to)return;
+  const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0);
+}
+function confetti(){
+  const c=document.getElementById("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#4aa8f5","#ffd75e","#ff6b7a","#4fd8a6","#b58cff"],P=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight*.62,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:5+Math.random()*6,r:Math.random()*6,c:cols[Math.random()*5|0],l:1}));
+  (function f(){x.clearRect(0,0,c.width,c.height);let alive=0;P.forEach(p=>{p.vy+=.42;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.l-=.011;if(p.l>0){alive++;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()}});if(alive)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+function render(){
+  render0();
+  ["totalxp","streak","lv"].forEach(i=>countUp(document.getElementById(i)));
+  document.getElementById("streakBox").classList.toggle("hot",streak()>0);
+  if(stagger){stagger=false;document.querySelectorAll("#list li").forEach((li,i)=>{li.classList.add("enter");li.style.animationDelay=i*70+"ms"})}
+  const td=today(),perf=S.tasks.length>0&&S.tasks.every(t=>t.done===td);
+  if(perf&&lastPerf===false&&curTab==="home")confetti();
+  lastPerf=perf;
+}
+var curTab="home";
+function showTab(n){
+  curTab=n;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+n));
+  const tb=document.getElementById("tabbar");tb.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));
+  tb.style.setProperty("--i",TABS.indexOf(n));if(n==="home")stagger=true;render();if(n==="notes")showNoteList();window.scrollTo({top:0,behavior:"smooth"});
+  try{localStorage.setItem("dq_tab",n)}catch(e){}
+}
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+stagger=true;try{const t=localStorage.getItem("dq_tab");showTab(TABS.includes(t)?t:"home")}catch(e){showTab("home")}
+
 f.onsubmit=e=>{
   e.preventDefault();
   const nm=document.getElementById("name");
@@ -526,45 +584,118 @@ file.onchange=()=>{
   r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.tasks))throw 0;S=Object.assign(empty(),o);save();render();toast("Backup restored")}catch(e){toast("That file is not a valid backup")}};
   if(file.files[0])r.readAsText(file.files[0]);file.value="";
 };
+
+// User-configurable focus timer. No preset duration is selected by default.
+let focusDuration=0,focusRemaining=0,focusEnd=0,focusInterval=null,focusRunning=false;
+const focusClock=document.getElementById("focusClock"),focusFill=document.getElementById("focusFill"),focusStatus=document.getElementById("focusStatus"),focusStart=document.getElementById("focusStart"),focusTip=document.getElementById("focusTip"),focusSummary=document.getElementById("focusSummary"),focusSettings=document.getElementById("focusSettings"),focusMinutes=document.getElementById("focusMinutes");
+function fmtFocus(sec){const s=Math.max(0,Math.ceil(sec));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function paintFocus(){
+  focusClock.textContent=focusDuration?fmtFocus(focusRemaining):"--:--";
+  focusFill.style.width=focusDuration?((1-focusRemaining/focusDuration)*100)+"%":"0%";
+  focusStatus.textContent=focusRunning?"Focusing":focusDuration&&focusRemaining===0?"Completed":focusDuration?"Ready":"Not set";
+  focusStart.textContent=focusRunning?"Pause":focusDuration&&focusRemaining===0?"Start again":"Start";
+  focusStart.disabled=!focusDuration;
+  document.getElementById("focusReset").disabled=!focusDuration||(!focusRunning&&focusRemaining===focusDuration);
+  focusSummary.textContent=focusDuration?"Your session: "+Math.round(focusDuration/60)+" minute"+(focusDuration===60?"":"s"):"Choose how long you want to focus.";
+}
+function stopFocusInterval(){if(focusInterval){clearInterval(focusInterval);focusInterval=null}}
+function tickFocus(){
+  focusRemaining=Math.max(0,Math.ceil((focusEnd-Date.now())/1000));
+  if(focusRemaining===0){
+    focusRunning=false;stopFocusInterval();paintFocus();
+    focusStatus.textContent="Session complete";
+    focusTip.textContent="Focus session complete. Take a short break if you need one.";
+    toast("Focus session completed!");
+    return;
+  }
+  paintFocus();
+}
+function resetFocus(){
+  stopFocusInterval();focusRunning=false;focusRemaining=focusDuration;
+  focusTip.textContent=focusDuration?"Timer reset. Start whenever you're ready.":"Set your own duration to begin.";
+  paintFocus();
+}
+document.getElementById("focusConfigure").onclick=()=>{
+  if(focusRunning)return;
+  focusSettings.hidden=!focusSettings.hidden;
+  if(!focusSettings.hidden){focusMinutes.value=focusDuration?Math.round(focusDuration/60):"";focusMinutes.focus()}
+};
+document.getElementById("focusApply").onclick=()=>{
+  const minutes=Number(focusMinutes.value);
+  if(!Number.isInteger(minutes)||minutes<1||minutes>240){focusMinutes.setCustomValidity("Enter a whole number from 1 to 240.");focusMinutes.reportValidity();return}
+  focusMinutes.setCustomValidity("");
+  focusDuration=minutes*60;focusRemaining=focusDuration;focusRunning=false;stopFocusInterval();
+  focusSettings.hidden=true;focusTip.textContent="Your "+minutes+"-minute focus session is ready.";
+  paintFocus();
+};
+focusMinutes.addEventListener("input",()=>focusMinutes.setCustomValidity(""));
+document.getElementById("focusCancel").onclick=()=>{focusSettings.hidden=true};
+focusStart.onclick=()=>{
+  if(!focusDuration)return;
+  if(focusRunning){
+    focusRemaining=Math.max(0,Math.ceil((focusEnd-Date.now())/1000));
+    focusRunning=false;stopFocusInterval();paintFocus();focusTip.textContent="Paused. Resume whenever you're ready.";return;
+  }
+  if(focusRemaining<=0)focusRemaining=focusDuration;
+  focusEnd=Date.now()+focusRemaining*1000;focusRunning=true;
+  focusTip.textContent="Stay with your current task. You can pause at any time.";
+  paintFocus();stopFocusInterval();focusInterval=setInterval(tickFocus,250);tickFocus();
+};
+document.getElementById("focusReset").onclick=resetFocus;
+paintFocus();
+
 render();
-const notesEl=document.getElementById("notes"),noteList=document.getElementById("noteList"),noteEditor=document.getElementById("noteEditor");
-let curNote=null,nt;
-const fmtD=t=>new Date(t).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const notesView=document.getElementById("v-notes"),noteList=document.getElementById("noteList"),noteEditor=document.getElementById("noteEditor");
+let curNote=null,draftNote=null;
+const fmtD=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
 const noteById=id=>S.notes.find(n=>n.id===id);
 function renderNotes(){
   document.getElementById("noteCount").textContent=S.notes.length+(S.notes.length===1?" note":" notes");
   noteList.innerHTML="";
+  if(!S.notes.length){
+    const empty=document.createElement("div");empty.className="empty";empty.textContent="No saved notes yet. Select + New note to write your first note.";noteList.append(empty);
+    return;
+  }
   [...S.notes].sort((a,b)=>b.created-a.created).forEach(n=>{
     const b=document.createElement("button");b.type="button";b.className="note-item"+(n.id===curNote?" active":"");
     const t=document.createElement("b");t.textContent=n.title||fmtD(n.created);
-    const m=document.createElement("small");m.textContent=fmtD(n.created)+(n.body?" · "+n.body.replace(/\s+/g," ").slice(0,40):"");
-    b.append(t,m);b.onclick=()=>{curNote=n.id;renderNotes();renderEditor()};noteList.append(b);
+    const m=document.createElement("small");m.textContent=fmtD(n.created)+(n.body?" · "+n.body.replace(/\s+/g," ").slice(0,65):"");
+    b.append(t,m);b.onclick=()=>{curNote=n.id;draftNote=null;renderNotes();renderEditor()};noteList.append(b);
   });
 }
-function renderEditor(){
-  const n=noteById(curNote);
-  if(!n){noteEditor.innerHTML='<div class="note-empty"><div>✎</div><h3>'+(S.notes.length?"Pick a note":"No notes yet")+'</h3><p>Tap + New note to write about your day.</p></div>';return}
-  noteEditor.innerHTML='<div class="note-row"><input class="note-title" id="nTitle" maxlength="80" placeholder="Note name"><button class="note-btn pri" id="nSave" type="button">Save</button><button class="note-btn del" id="nDel" type="button" aria-label="Delete note">🗑</button></div><div class="note-meta"><span>Created '+fmtD(n.created)+'</span><span id="nStat"></span></div><textarea class="note-body" id="nBody" placeholder="What did you do today? Write everything here…"></textarea>';
-  const ti=document.getElementById("nTitle"),bo=document.getElementById("nBody"),st=document.getElementById("nStat");
-  ti.value=n.title||"";bo.value=n.body||"";
-  const commit=()=>{n.title=ti.value.trim()||fmtD(n.created);n.body=bo.value;n.updated=Date.now();save();renderNotes();st.textContent="Saved ✓"};
-  const later=()=>{st.textContent="Saving…";clearTimeout(nt);nt=setTimeout(commit,600)};
-  ti.oninput=later;bo.oninput=later;
-  document.getElementById("nSave").onclick=()=>{clearTimeout(nt);commit();ti.value=n.title};
-  document.getElementById("nDel").onclick=()=>{if(confirm("Delete this note?")){S.notes=S.notes.filter(x=>x.id!==n.id);curNote=null;save();renderNotes();renderEditor()}};
+function showNoteList(){
+  draftNote=null;curNote=null;
+  noteEditor.innerHTML='<div class="note-empty"><div>📒</div><h3>Your saved notes</h3><p>Select a note to read or edit it, or choose + New note to create one.</p></div>';
+  renderNotes();
 }
-document.getElementById("noteAdd").onclick=()=>{const t=Date.now();S.notes.push({id:t,title:fmtD(t),body:"",created:t,updated:t});curNote=t;save();renderNotes();renderEditor();const b=document.getElementById("nBody");if(b)b.focus()};
-function openNotes(){notesEl.classList.add("open");if(!noteById(curNote))curNote=null;renderNotes();renderEditor()}
-function closeNotes(){clearTimeout(nt);notesEl.classList.remove("open")}
-document.getElementById("notesOpen").onclick=openNotes;
-document.getElementById("notesClose").onclick=closeNotes;
-notesEl.addEventListener("click",e=>{if(e.target===notesEl)closeNotes()});
+function renderEditor(){
+  const n=draftNote||noteById(curNote);
+  if(!n){showNoteList();return}
+  noteEditor.innerHTML='<div class="note-row"><input class="note-title" id="nTitle" maxlength="80" placeholder="Note title"><button class="note-btn pri" id="nSave" type="button">Save</button><button class="note-btn" id="nCancel" type="button">Cancel</button>'+(draftNote?'':'<button class="note-btn del" id="nDel" type="button" aria-label="Delete note">🗑</button>')+'</div><div class="note-meta"><span>'+ (draftNote?'New note · ':'Created ') +fmtD(n.created)+'</span><span id="nStat">Not saved yet</span></div><textarea class="note-body" id="nBody" placeholder="Write your note here…"></textarea>';
+  const ti=document.getElementById("nTitle"),bo=document.getElementById("nBody"),st=document.getElementById("nStat");
+  ti.value=n.title||fmtD(n.created);bo.value=n.body||"";
+  document.getElementById("nSave").onclick=()=>{
+    const title=ti.value.trim()||fmtD(n.created),body=bo.value;
+    if(!body.trim()){st.textContent="Write something before saving.";return}
+    n.title=title;n.body=body;n.updated=Date.now();
+    if(draftNote){S.notes.push(n);draftNote=null;curNote=null}
+    save();renderNotes();showNoteList();toast("Note saved");
+  };
+  document.getElementById("nCancel").onclick=()=>{draftNote=null;curNote=null;showNoteList()};
+  const del=document.getElementById("nDel");
+  if(del)del.onclick=()=>{if(confirm("Delete this note?")){S.notes=S.notes.filter(x=>x.id!==n.id);curNote=null;save();renderNotes();showNoteList();toast("Note deleted")}};
+}
+document.getElementById("noteAdd").onclick=()=>{
+  const t=Date.now();draftNote={id:t,title:fmtD(t),body:"",created:t,updated:t};curNote=null;renderEditor();
+};
+function openNotes(){showTab("notes");showNoteList()}
+function closeNotes(){showTab("home")}
 const settings=document.getElementById("settings");
 function closeSettings(){settings.classList.remove("open")}
 document.getElementById("settingsOpen").onclick=()=>settings.classList.add("open");
 document.getElementById("settingsClose").onclick=closeSettings;
 settings.addEventListener("click",e=>{if(e.target===settings)closeSettings()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSettings();closeNotes()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSettings();if(curTab==="notes")showTab("home")}});
 const aerr=document.getElementById("aerr");
 const go=async fn=>{aerr.textContent="";aerr.style.color="";try{await fn(em.value.trim(),pw.value)}catch(e){aerr.textContent=(e.code||"").replace("auth/","").replace(/-/g," ")||"Something went wrong"}};
 af.onsubmit=e=>{e.preventDefault();go(cloud.login)};
